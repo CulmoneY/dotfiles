@@ -34,3 +34,6 @@ remap("<leader>tb", '<cmd>ToggleTerm direction=horizontal<CR>', 'Terminal horizo
 remap("<leader>tv", '<cmd>ToggleTerm direction=vertical<CR>', 'Terminal vertical', {'n', 't'})
 
 nremap("<leader>e", '<cmd>Explore<CR>', '[E]xplore')
+
+-- Markdown Preview Bindings
+nremap('<leader>mp', '<cmd>MarkdownPreview<CR>', '[M]arkdown [p]review')

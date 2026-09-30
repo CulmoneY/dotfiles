@@ -34,4 +34,13 @@ return {
       statusline.section_location = function() return '%2l:%-2v' end
     end,
   },
+
+  -- Markdown Preview Plugin
+  {
+    'iamcco/markdown-preview.nvim',
+    cmd = { 'MarkdownPreviewToggle', 'MarkdownPreview', 'MarkdownPreviewStop' },
+    build = function() vim.fn['mkdp#util#install']() end,
+    init = function() vim.g.mkdp_filetypes = { 'markdown' } end,
+    ft = { 'markdown' },
+  },
 }
