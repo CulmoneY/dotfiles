@@ -62,6 +62,10 @@ return {
       local servers = {
         ts_ls = {},
         stylua = {},
+        ruby_lsp = {},
+        clangd = {},
+        pyright = {},
+        hls = {},
         lua_ls = {
           on_init = function(client)
             client.server_capabilities.documentFormattingProvider = false
@@ -95,7 +99,11 @@ return {
       }
 
       local ensure_installed = vim.tbl_keys(servers or {})
-      vim.list_extend(ensure_installed, {})
+      vim.list_extend(ensure_installed, {
+        'clang-format',
+        'ruff',
+        'fourmolu',
+      })
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
       for name, server in pairs(servers) do
@@ -122,14 +130,17 @@ return {
       notify_on_error = false,
       format_on_save = function(bufnr)
         local enabled_filetypes = {}
-        if enabled_filetypes[vim.bo[bufnr].filetype] then
-          return { timeout_ms = 500 }
-        end
+        if enabled_filetypes[vim.bo[bufnr].filetype] then return { timeout_ms = 500 } end
       end,
       default_format_opts = {
         lsp_format = 'fallback',
       },
-      formatters_by_ft = {},
+      formatters_by_ft = {
+        python = { 'ruff_format' },
+        c = { 'clang_format' },
+        cpp = { 'clang_format' },
+        haskell = { 'fourmolu' },
+      },
     },
   },
 }
